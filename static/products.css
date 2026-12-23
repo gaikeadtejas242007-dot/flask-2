@@ -1,0 +1,129 @@
+/* Products Container */
+
+.products-container {
+    max-width: 1300px;
+    margin: 30px auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+/* Heading */
+
+.products-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.products-heading h1 {
+    font-size: 36px;
+    color: #131921;
+    margin-bottom: 10px;
+}
+
+.products-heading p {
+    font-size: 17px;
+    color: #555;
+}
+
+/* Product Grid */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+/* Product Card */
+
+.product-card {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Product Image */
+
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background-color: white;
+}
+
+/* Product Details */
+
+.product-details {
+    padding: 18px;
+    text-align: center;
+}
+
+.product-details h3 {
+    font-size: 20px;
+    color: #131921;
+    margin: 0 0 10px;
+}
+
+.product-details .price {
+    font-size: 23px;
+    font-weight: bold;
+    color: #b12704;
+    margin-bottom: 15px;
+}
+
+/* Add to Cart Button */
+
+.add-cart-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: orange;
+    color: black;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-cart-btn:hover {
+    background-color: darkorange;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background-color: white;
+    padding: 10px;
+    box-sizing: border-box;
+}

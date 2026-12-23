@@ -1,0 +1,160 @@
+/* Main Cart Container */
+
+.cart-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.cart-container h1 {
+    color: #131921;
+    margin-bottom: 25px;
+}
+
+/* Cart Layout */
+
+.cart-layout {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+/* Cart Items */
+
+.cart-items {
+    flex: 2;
+}
+
+.cart-item {
+    display: flex;
+    gap: 20px;
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cart-item img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Product Information */
+
+.product-info h3 {
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.product-price {
+    color: #b12704;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.quantity {
+    width: 60px;
+    padding: 7px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Remove Button */
+
+.remove-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.remove-btn:hover {
+    background-color: #b02a37;
+}
+
+/* Order Summary */
+
+.order-summary {
+    flex: 1;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.order-summary h2 {
+    margin-bottom: 20px;
+    color: #131921;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+}
+
+.total {
+    font-size: 22px;
+    font-weight: bold;
+    color: #131921;
+}
+
+/* Checkout Button */
+
+.checkout-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: orange;
+    color: black;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.checkout-btn:hover {
+    background-color: darkorange;
+}
+
+/* Continue Shopping */
+
+.continue-btn {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #007185;
+    text-decoration: none;
+}
+
+.continue-btn:hover {
+    text-decoration: underline;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+
+    .cart-layout {
+        flex-direction: column;
+    }
+
+    .cart-items,
+    .order-summary {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .cart-item img {
+        width: 90px;
+        height: 90px;
+    }
+}

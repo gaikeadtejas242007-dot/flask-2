@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+
+{% block title %}Home - ShopEase{% endblock %}
+
+{% block content %}
+
+<!-- Hero Image Slider -->
+
+<section class="hero">
+
+    <div class="slide active">
+        <img src="{{ url_for('static', filename='images/banner1.jpg') }}"
+             alt="Electronics sale">
+
+        <div class="hero-content">
+            <span class="hero-tag">MEGA SALE</span>
+            <h1>Big Deals on Electronics</h1>
+            <p>Discover amazing products at unbeatable prices.</p>
+
+            <a href="{{ url_for('products') }}" class="home-btn">
+                Shop Now
+            </a>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="{{ url_for('static', filename='images/banner2.jpg') }}"
+             alt="Smart devices">
+
+        <div class="hero-content">
+            <span class="hero-tag">NEW ARRIVALS</span>
+            <h1>Smart Technology</h1>
+            <p>Upgrade your lifestyle with the latest gadgets.</p>
+
+            <a href="{{ url_for('products') }}" class="home-btn">
+                Explore Products
+            </a>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="{{ url_for('static', filename='images/banner3.jpg') }}"
+             alt="Shopping offers">
+
+        <div class="hero-content">
+            <span class="hero-tag">SPECIAL OFFER</span>
+            <h1>Shopping Made Easy</h1>
+            <p>Quality products delivered to your doorstep.</p>
+
+            <a href="{{ url_for('products') }}" class="home-btn">
+                Shop Collection
+            </a>
+        </div>
+    </div>
+
+    <button class="slider-arrow prev" type="button"
+            aria-label="Previous slide">&#10094;</button>
+
+    <button class="slider-arrow next" type="button"
+            aria-label="Next slide">&#10095;</button>
+
+    <div class="slider-dots">
+        <button class="dot active" aria-label="Slide 1"></button>
+        <button class="dot" aria-label="Slide 2"></button>
+        <button class="dot" aria-label="Slide 3"></button>
+    </div>
+
+</section>
+
+
+<!-- Search Section -->
+
+<section class="home-search">
+    <input type="search" id="productSearch"
+           placeholder="Search for products...">
+
+    <button type="button" id="searchBtn">Search</button>
+</section>
+
+
+<!-- Categories -->
+
+<section class="home-section">
+
+    <h2 class="section-heading">Shop by Category</h2>
+
+    <div class="category-grid">
+
+        <button class="category-card" data-category="All">
+            <span>🛍️</span>
+            <h3>All Products</h3>
+        </button>
+
+        <button class="category-card" data-category="Electronics">
+            <span>💻</span>
+            <h3>Electronics</h3>
+        </button>
+
+        <button class="category-card" data-category="Accessories">
+            <span>🎧</span>
+            <h3>Accessories</h3>
+        </button>
+
+        <button class="category-card" data-category="Mobiles">
+            <span>📱</span>
+            <h3>Mobiles</h3>
+        </button>
+
+        <button class="category-card" data-category="Wearables">
+            <span>⌚</span>
+            <h3>Wearables</h3>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- Featured Products -->
+
+<section class="home-section" id="featured">
+
+    <h2 class="section-heading">Featured Products</h2>
+
+    <div class="home-product-grid">
+
+        {% set items = [
+            {"name":"Wireless Headphones", "price":1499,
+             "old":1999, "image":"headphones.jpg",
+             "category":"Accessories"},
+
+            {"name":"Smart Watch", "price":2499,
+             "old":3499, "image":"smartwatch.jpg",
+             "category":"Wearables"},
+
+            {"name":"Laptop", "price":45999,
+             "old":52999, "image":"laptop.jpg",
+             "category":"Electronics"},
+
+            {"name":"Wireless Mouse", "price":799,
+             "old":999, "image":"mouse.jpg",
+             "category":"Accessories"},
+
+            {"name":"Gaming Keyboard", "price":1299,
+             "old":1799, "image":"keyboard.jpg",
+             "category":"Accessories"},
+
+            {"name":"Smartphone", "price":18999,
+             "old":21999, "image":"phone.jpg",
+             "category":"Mobiles"}
+        ] %}
+
+        {% for item in items %}
+
+        <div class="home-product-card"
+             data-name="{{ item.name }}"
+             data-category="{{ item.category }}"
+             data-price="{{ item.price }}">
+
+            <span class="discount">
+                {{ ((1 - item.price / item.old) * 100)|round|int }}% OFF
+            </span>
+
+            <button class="wishlist-btn" type="button"
+                    aria-label="Add to wishlist"
+                    aria-pressed="false">♡</button>
+
+            <img src="{{ url_for('static', filename='images/' ~ item.image) }}"
+                 alt="{{ item.name }}">
+
+            <div class="home-product-info">
+
+                <h3>{{ item.name }}</h3>
+
+                <p class="rating">★★★★★</p>
+
+                <p class="home-price">
+                    ₹{{ item.price }}
+                    <del>₹{{ item.old }}</del>
+                </p>
+
+                <button class="add-btn" type="button">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <p id="noResults" hidden>No products found.</p>
+
+    <div class="view-all">
+        <a href="{{ url_for('products') }}" class="home-btn">
+            View All Products
+        </a>
+    </div>
+
+</section>
+
+
+<!-- Special Offer -->
+
+<section class="offer-banner">
+
+    <h2>Special Shopping Offers</h2>
+
+    <p>Explore our latest deals on electronics and accessories.</p>
+
+    <a href="{{ url_for('products') }}" class="home-btn">
+        Explore Deals
+    </a>
+
+</section>
+
+
+<!-- Why Choose Us -->
+
+<section class="home-section">
+
+    <h2 class="section-heading">Why Choose ShopEase?</h2>
+
+    <div class="benefits-grid">
+
+        <div class="benefit">
+            <span>🚚</span>
+            <h3>Fast Delivery</h3>
+            <p>Convenient doorstep delivery.</p>
+        </div>
+
+        <div class="benefit">
+            <span>🔒</span>
+            <h3>Secure Payment</h3>
+            <p>Safe shopping experience.</p>
+        </div>
+
+        <div class="benefit">
+            <span>💰</span>
+            <h3>Best Prices</h3>
+            <p>Affordable products and deals.</p>
+        </div>
+
+        <div class="benefit">
+            <span>🎧</span>
+            <h3>Customer Support</h3>
+            <p>We're here to help you.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Customer Reviews -->
+
+<section class="home-section">
+
+    <h2 class="section-heading">Customer Reviews</h2>
+
+    <div class="review-grid">
+
+        <div class="review-card">
+            <p class="rating">★★★★★</p>
+            <p>Great shopping experience and quality products.</p>
+            <h3>— Customer A</h3>
+        </div>
+
+        <div class="review-card">
+            <p class="rating">★★★★★</p>
+            <p>Easy to use website with affordable prices.</p>
+            <h3>— Customer B</h3>
+        </div>
+
+        <div class="review-card">
+            <p class="rating">★★★★★</p>
+            <p>Nice collection of electronic products.</p>
+            <h3>— Customer C</h3>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

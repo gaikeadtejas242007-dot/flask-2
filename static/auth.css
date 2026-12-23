@@ -1,0 +1,95 @@
+/* Login and Register Container */
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+    padding: 20px;
+}
+
+/* Form Box */
+
+.auth-box {
+    width: 400px;
+    max-width: 100%;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+
+.auth-box h2 {
+    text-align: center;
+    color: #131921;
+    margin-bottom: 10px;
+}
+
+.auth-box p {
+    text-align: center;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* Input Fields */
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: orange;
+}
+
+/* Button */
+
+.auth-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: orange;
+    color: black;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-btn:hover {
+    background-color: darkorange;
+}
+
+/* Login and Register Links */
+
+.auth-box .auth-link {
+    margin-top: 20px;
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.auth-link a {
+    color: #007185;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}

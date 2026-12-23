@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - ShopEase{% endblock %}
+
+{% block content %}
+
+<div class="about-container">
+
+    <section class="about-header">
+        <h1>About Us</h1>
+        <p>Welcome to ShopEase</p>
+    </section>
+
+    <section class="about-info">
+        <h2>Who We Are</h2>
+
+        <p>
+            ShopEase is an online shopping platform that provides
+            quality products at affordable prices. We aim to make
+            online shopping simple, secure and convenient.
+        </p>
+    </section>
+
+    <section class="about-info">
+        <h2>Our Mission</h2>
+
+        <p>
+            Our mission is to provide customers with the best
+            shopping experience, quality products and reliable
+            delivery services.
+        </p>
+    </section>
+
+    <section class="about-info">
+        <h2>Why Choose Us?</h2>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <h3>Quality Products</h3>
+                <p>High-quality products for every need.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Affordable Prices</h3>
+                <p>Shop at reasonable prices.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Secure Shopping</h3>
+                <p>We prioritize customer security.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Customer Support</h3>
+                <p>We are here to help our customers.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="about-info">
+        <h2>Our Vision</h2>
+
+        <p>
+            To become a trusted and user-friendly
+            e-commerce platform for everyone.
+        </p>
+    </section>
+
+    <div class="about-button">
+        <a href="{{ url_for('products') }}">Explore Products</a>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}ShopEase{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='auth.css') }}">
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='cart.css') }}">
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='about.css') }}">
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='products.css') }}">
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='index.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Navbar Start -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                <h2>ShopEase</h2>
+            </div>
+
+            <div class="nav-links">
+
+                <a href="{{ url_for('function') }}">Home</a>
+
+                <a href="{{ url_for('products') }}">Products</a>
+
+                <a href="{{ url_for('about') }}">About</a>
+
+                <a href="{{ url_for('cart') }}">Cart</a>
+
+                <a href="{{ url_for('login') }}">Login</a>
+
+                <a href="{{ url_for('register') }}">Register</a>
+
+            </div>
+
+        </nav>
+    </header>
+    <!-- Navbar End -->
+
+
+    <!-- Dynamic Content Start -->
+    <main>
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+    <!-- Dynamic Content End -->
+
+
+    <!-- Footer Start -->
+    <footer>
+
+        <h3>ShopEase</h3>
+
+        <p>Your one-stop online shopping store.</p>
+
+        <p>Copyright &copy; 2026 ShopEase.
+           All Rights Reserved.</p>
+
+    </footer>
+    <!-- Footer End -->
+
+
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+    {% if request.endpoint == 'function' %}
+     <script src="/static/javascript/index.js"></script>
+     {% endif %}
+
+</body>
+
+</html>
